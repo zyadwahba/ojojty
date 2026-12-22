@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مفاجأة عيد ميلادك</title>
+<meta name="claude:search" content="مفاجأة عيد ميلاد بالعربي: باسورد، تورتة وألعاب نارية، كتاب صور، و100 سبب للحب. Arabic birthday surprise page.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0f2e;--paper:#fff6ee;--ink:#3b1738;--rose:#ff6f91;--gold:#ffd27a;--text:#fdeef4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:18px/1.9 Tajawal,sans-serif;text-align:center}
+section{display:none;max-width:560px;margin:auto;padding:32px 20px}
+section.on{display:block}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--gold);line-height:1.6;margin:8px 0 20px}
+button,input{font:inherit;border-radius:30px;padding:10px 26px}
+button{background:var(--rose);color:#2a0f2e;border:0;font-weight:700;cursor:pointer;margin:8px}
+input{width:100%;max-width:280px;text-align:center;border:2px solid var(--gold);background:var(--paper);color:var(--ink)}
+.letter,.page{background:var(--paper);color:var(--ink);border-radius:6px 18px;padding:20px;margin:18px 0}
+.emo{font-size:40px}
+.cake{font-size:110px;line-height:1.3}
+.page{min-height:420px;border-inline-start:14px solid var(--rose);transform-origin:right;animation:flip .6s}
+@keyframes flip{from{transform:perspective(900px) rotateY(75deg)}}
+.photo{aspect-ratio:3/4;background:#f3d6de center/contain no-repeat;display:grid;place-items:center;font-size:60px;border-radius:4px}
+ol{text-align:right;padding-inline-start:40px}
+li{border-bottom:1px solid #ffffff22;padding:6px}
+li::marker{color:var(--gold);font-weight:700}
+.candle{background:none;font-size:36px;padding:0;margin:0 10px}.candle.off{filter:grayscale(1);opacity:.4}
+.cake{width:240px;margin:20px auto}.tier{margin:auto;height:52px;border-radius:14px 14px 4px 4px;background:radial-gradient(circle at 12px 0,var(--paper) 13px,transparent 14px) 0 0/24px 100% repeat-x,var(--rose)}.t1{width:45%}.t2{width:72%;background-color:#c95a9a}.t3{width:100%}
+#veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;font-size:90px;background:linear-gradient(135deg,#ff6f91,#ffd27a);clip-path:circle(0 at 50% 50%);pointer-events:none;transition:clip-path .7s ease-in-out}
+#veil.on{clip-path:circle(150% at 50% 50%);pointer-events:auto}#veil span{animation:beat .7s infinite alternate}@keyframes beat{to{transform:scale(1.5) rotate(8deg)}}
+section.on{animation:in .8s}@keyframes in{from{opacity:0;transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+canvas{position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="veil" aria-hidden="true"><span>💖</span></div>
+
+<section id="s0" class="on">
+<div class="emo">🔒💝</div>
+<h1>مش هتفتحي المفاجأة غير لما تكتبي الباسورد صح</h1>
+<input id="pw" type="password" placeholder="اكتبي الباسورد هنا" aria-label="الباسورد">
+<div><button id="ok">أوكيه</button></div>
+<p id="err" role="alert"></p>
+</section>
+
+<section id="s1">
+<div class="cake"><div id="candles"><button class="candle" aria-label="طفي الشمعة">🕯️</button><button class="candle" aria-label="طفي الشمعة">🕯️</button><button class="candle" aria-label="طفي الشمعة">🕯️</button></div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div></div>
+<p id="wish" role="status">اتمني أمنية، ودوسي على كل شمعة تطفيها</p>
+<h1>كل سنة وإنتي منورة حياتنا</h1>
+<div class="emo">🌹❤️🌷💕🌸</div>
+<div class="letter" id="counter" hidden></div>
+<button id="song">🎵 شغلي الأغنية</button>
+<div><button data-go="2">افتحي الجوابات 💌</button></div>
+</section>
+
+<section id="s2">
+<h2>جواباتي ليكي</h2>
+<div class="letter" hidden><p>رسالة صوتية ليكي 🎙️</p><audio src="voice.mp3" controls preload="metadata" style="width:100%" onloadedmetadata="this.parentNode.hidden=false"></audio></div>
+<div class="letter">النهارده مش يوم عادي، النهارده اليوم اللي الدنيا كسبت فيه أحلى حد. كل سنة وإنتي منورة حياتي، وكل سنة وضحكتك هي أحلى صوت بسمعه.</div>
+<div class="letter">جواب صغير: يمكن مش كل اللي بتعمليه صح، ومبقتيش بتحكيلي زي الأول، بس يارب دايمًا تفضلي بخير ويهديكي.. ها يهديكي.</div>
+<div class="letter">أمنيتي ليكي: سنة كلها فرحة، وأحلامك تتحقق واحد واحد، وأنا جنبك وإنتي بتحققيها. وتجيبي مجموع كبير وتفرحينا كلنا، وكلنا موجودين النهارده هنا عشان نفرحك ونقلل الضغط اللي عليكي.. وتذاكري ها!</div>
+<button data-go="3">أوكيه، وريني اللي بعده</button>
+</section>
+
+<section id="s3">
+<h2>كتاب حكايتنا</h2>
+<div class="page" id="page"><div class="photo" id="ph"></div><p id="cap"></p><small id="num"></small></div>
+<button id="prev">الصفحة اللي فاتت</button><button id="next">اقلبي الصفحة</button>
+<div><button id="toReasons" data-go="4" hidden>أوكيه، لسه فيه كمان</button></div>
+</section>
+
+<section id="s4">
+<h2>١٠٠ سبب بحبك عشانهم</h2>
+<ol id="list"></ol>
+<div class="emo">❤️</div>
+<h2>وأهم سبب: إنك إنتي</h2>
+<button data-go="5">أوكيه، جاهزة للاختبار؟</button>
+</section>
+
+<section id="s5">
+<div class="letter" id="quiz"><h2 style="color:var(--ink)">اختبار حبايبنا</h2><p id="q"></p><div id="ans"></div><p id="qmsg" role="status"></p></div>
+<button data-go="6">آخر صفحة 💗</button>
+</section>
+
+<section id="s6">
+<div class="letter" id="love"><p>سؤال أخير.. بتحبيني؟</p><button id="yes">آه</button><button id="no" style="position:relative;transition:.2s">لأ</button><p id="lmsg" role="status"></p></div>
+<button data-go="7">لسه فيه حاجة أخيرة 🎬</button>
+</section>
+
+<section id="s7">
+<h2>اتفرجي على ده</h2>
+<video src="video.mp4" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:12px;background:#000"></video>
+</section>
+
+<script>
+// ===== عدّل هنا =====
+const PASSWORD = "2712";
+const PAGES = [ // img: رابط الصورة أو data URI
+ {img:"images/01.jpg",text:"أول صورة لينا، وأول مرة عرفت إنك هتقرفيني"},
+ {img:"images/02.jpg",text:"الضحكة دي لوحدها تصلح يوم أي حد"},
+ {img:"images/03.jpg",text:"يوم عادي، بس معاكي بقى ذكرى"},
+ {img:"images/04.jpg",text:"صورة عادية، كنا قاعدين ومفيش حاجة مهمة"},
+ {img:"images/05.jpg",text:"بصي لنفسك هنا.. خرا والله"},
+ {img:"images/06.jpg",text:"كل سنه و نتي طيبه يا اوجتي"},
+ {img:"images/07.jpg",text:"HBD snte7ty💕🤍"},
+ {img:"images/08.jpg",text:"🥹 كل سنة وانتي معايا ومنورة حياتي يا رب"},
+ {img:"images/09.jpg",text:"هابي بيرثداي لأجمل ضوضي😂 وأقربهم لقلبي ❤️"},
+ {img:"images/10.jpg",text:"I always love you my everything 😍♥️"},
+ {img:"images/11.jpg",text:"الحب و الكنتالوب"},
+ {img:"images/12.jpg",text:"التوب و السنتوب"},
+ {img:"images/13.jpg",text:"ولسه صفحات كتير هنملاها سوا"}
+];
+const REASONS = `ضحكتك|عينيكي|طيبة قلبك|صوتك وإنتي بتحكي|حنيتك|جدعنتك|ذكاءك|خفة دمك|صبرك عليا|إنك بتسمعيني
+طريقتك لما تتكسفي|زعلك اللي بيخلص بضحكة|اهتمامك بالتفاصيل|إنك فاكرة كل حاجة|سؤالك عليا|دعواتك ليا|صراحتك|وفاءك|احترامك|أخلاقك
+رقتك|قوتك|طموحك|إصرارك|تفاؤلك|عفويتك|جنانك الحلو|طفولتك|عقلك الكبير|ذوقك
+ريحة وجودك اللي بتطمن|كلامك قبل النوم|صباح الخير منك|رسايلك الطويلة|الفويسات بتاعتك|غيرتك اللطيفة|دلعك|نظرتك ليا|مسكة إيدك|إنك أماني
+إنك صاحبتي قبل أي حاجة|إنك بتشجعيني|إنك بتصدقي فيا|إنك بتصلحيني بهدوء|إنك بتفرحيلي من قلبك|إنك بتحسي بيا من غير ما أتكلم|إنك بتهوني عليا|إنك بتخليني أحسن|إنك بتستحمليني|إنك بتسامحي
+كرمك|تواضعك|نقاء نيتك|حبك لأهلك|حبك للخير|رحمتك|لماضتك|ردودك السريعة|تكشيرتك الكيوت|ضحكتك وإنتي بتحاولي متضحكيش
+حماسك للحاجات الصغيرة|فرحتك بالهدايا|اختياراتك|أحلامك|كلامك عن المستقبل|إنك بتشاركيني يومك|إنك بتاخدي رأيي|خوفك عليا|تذكيرك إني آكل|إنك بتقلقي لما أتأخر
+هدوءك|شقاوتك|لسانك الحلو|نصايحك|حكمتك|إنك مختلفة|إنك على طبيعتك|جمالك من غير أي مجهود|شعورك إنك بيتي|الوقت اللي بيجري معاكي
+ذكرياتنا|هزارنا|خناقاتنا اللي بترجعنا أقرب|أسرارنا|أغانينا|خروجاتنا|مكالماتنا الطويلة|سكوتنا المريح|اسمي لما تقوليه|إنك اختارتيني
+إنك فرحتي|إنك راحتي|إنك دعوتي المستجابة|إنك أحلى صدفة|إنك نور أيامي|إنك نصي التاني|إنك حاضري|إنك اللي بتمناه لبكرة|إن قلبي ارتاحلك|إني مش عارف أبطل أحبك`.split(/[|\n]/);
+const START = "2009-12-27"; // تاريخ البداية، مثال "2024-03-15"
+const SONG = "audio/song.mp3"; // أغنيتكم أو الرسالة الصوتية (data URI)
+const QUIZ = [ // السؤال، الاختيارات، رقم الصح (من 0)
+ ["مين أحلى واحدة في الدنيا؟",["إنتي","برضه إنتي","واحدة تانية"],[0,1]],
+ ["مين فينا بيحب التاني أكتر؟",["أنا","إنتي"],[0]],
+ ["لما تزعلي، أعمل إيه؟",["أسيبك","أصالحك وأجيبلك حاجة حلوة"],[1]]
+];
+const LETTER = "كسبتي، وأنا جايزتك.. ده كفاية والله";
+// ===== نهاية التعديل =====
+
+const $=id=>document.getElementById(id);
+let busy=false;
+function go(n){if(busy)return;busy=true;$("veil").classList.add("on");setTimeout(()=>{swap(n);$("veil").classList.remove("on");busy=false},800)}
+function swap(n){document.querySelectorAll("section").forEach((s,i)=>s.classList.toggle("on",i==n));scrollTo(0,0);if(n==1||n==4)party()}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+function check(){if($("pw").value.trim()===PASSWORD)go(1);else $("err").textContent="غلط يا قمر، جربي تاني 🙈"}
+$("ok").onclick=check;$("pw").onkeydown=e=>{if(e.key==="Enter")check()};
+REASONS.forEach(r=>{const li=document.createElement("li");li.textContent=r;$("list").append(li)});
+let p=0;
+function show(){const x=PAGES[p],ph=$("ph");ph.style.backgroundImage=x.img?`url("${x.img}")`:"";ph.textContent=x.img?"":"📷";$("cap").textContent=x.text;$("num").textContent=`صفحة ${p+1} من ${PAGES.length}`;$("prev").disabled=!p;$("next").disabled=p==PAGES.length-1;if(p==PAGES.length-1)$("toReasons").hidden=false;const g=$("page");g.style.animation="none";g.offsetWidth;g.style.animation=""}
+$("next").onclick=()=>{p++;show()};$("prev").onclick=()=>{p--;show()};show();
+document.querySelectorAll(".candle").forEach(b=>b.onclick=()=>{b.classList.add("off");if(document.querySelectorAll(".candle.off").length==3){$("wish").textContent="أمنيتك هتتحقق إن شاء الله ✨";party()}});
+if(START){const t0=new Date(START+"T00:00:00"),tick2=()=>{const s=Math.max(0,Math.floor((Date.now()-t0)/1000));$("counter").textContent=`بقالنا مع بعض ${Math.floor(s/86400)} يوم و${Math.floor(s/3600)%24} ساعة و${Math.floor(s/60)%60} دقيقة و${s%60} ثانية`};$("counter").hidden=false;tick2();setInterval(tick2,1000)}
+let au,ac;$("song").onclick=()=>{if(SONG){au=au||new Audio(SONG);au.paused?au.play():au.pause();return}
+if(ac)ac.close();ac=new AudioContext();let t=ac.currentTime;
+[[392,.3],[392,.15],[440,.45],[392,.45],[523,.45],[494,.9],[392,.3],[392,.15],[440,.45],[392,.45],[587,.45],[523,.9],[392,.3],[392,.15],[784,.45],[659,.45],[523,.45],[494,.45],[440,.9],[698,.3],[698,.15],[659,.45],[523,.45],[587,.45],[523,.9]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d})};
+let qi=0;function ask(){const [q,a,ok]=QUIZ[qi];$("q").textContent=q;$("ans").replaceChildren(...a.map((v,i)=>{const b=document.createElement("button");b.textContent=v;b.onclick=()=>{if(!ok.includes(i)){$("qmsg").textContent="غلط 🙈 فكري تاني";return}qi++;$("qmsg").textContent="";if(qi<QUIZ.length)ask();else{$("q").textContent=LETTER;$("ans").replaceChildren();party()}};return b}))}ask();
+const run_away=e=>{e.preventDefault();const n=$("no");n.style.left=(Math.random()*200-100)+"px";n.style.top=(Math.random()*120-60)+"px"};
+$("no").onpointerenter=$("no").onpointerdown=$("no").onclick=run_away;
+$("yes").onclick=()=>{$("lmsg").textContent="كنت عارف 😍 وأنا بكرهك";party()};
+const c=$("fx"),x=c.getContext("2d");let bits=[],run=false;
+function party(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;c.width=innerWidth;c.height=innerHeight;
+for(let k=0;k<6;k++)setTimeout(()=>{const a=Math.random()*c.width,b=Math.random()*c.height*.6,h=Math.random()*360;for(let i=0;i<50;i++){const t=i*.1257,v=1+Math.random()*4;bits.push({a,b,u:Math.cos(t)*v,w:Math.sin(t)*v,l:70,h})}if(!run){run=true;tick()}},k*500)}
+function tick(){x.clearRect(0,0,c.width,c.height);bits=bits.filter(q=>q.l-->0);for(const q of bits){q.a+=q.u;q.b+=q.w;q.w+=.05;x.fillStyle=`hsl(${q.h} 90% 70% / ${q.l/70})`;x.fillRect(q.a,q.b,3,3)}if(bits.length)requestAnimationFrame(tick);else run=false}
+</script>
+</body>
+</html>
